@@ -9,7 +9,7 @@ world-withdraw-message: <yellow><cost><green> payed for world entrance.
 ```
 All component messages in the config are specified in [MiniMessage](https://docs.advntr.dev/minimessage/format.html) format
 
-Parameters:
+Properties:
 - `spawn-world` - id of world first player spawn redirect to.\
 If not specified, no redirection will be applied
 
