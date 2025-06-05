@@ -9,19 +9,19 @@ folder: some_folder
 prototype: false
 
 world-properties:
+  override: true
   seed: 1010
   generate-structures: false
   bonus-chest: false
-  default-gamemode: ADVENTURE
+  default-gamemode: adventure
   force-default-gamemode: true
-  difficulty: PEACEFUL
+  difficulty: peaceful
   required-permission: some.permission
   enter-payment: 10
 
 loading:
   async: true
   startup: false
-  override: true
   load-chunks: false
   save: false
   folder-deletion: false
