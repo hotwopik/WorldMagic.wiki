@@ -1,2 +1,1 @@
-## Welcome to the WorldMagic wiki!
-
+WorldMagic is minecraft paper world management plugin
