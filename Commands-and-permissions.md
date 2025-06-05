@@ -1,3 +1,4 @@
+# Commands
 This page about plugin commands and permissions.
 
 Main plugin command is `/worldmagic`. It can be spelled shorter via `/wm`.\
@@ -166,3 +167,35 @@ Command to setting up worlds
 - `value` - time in seconds for vignette appearence
 
 **Description**: Setup vignette appearence time
+
+## World creation command
+Command to create new worlds
+
+**Syntax**: `/worldmagic create <prototype> <id> [<bukkitId>] [<folder>]`\
+**Permission**: `worldmagic.command.create`\
+**Arguments**:
+- `prototype` - world file id to create world from
+- `id` - creating world id
+- `bukkitId` - creating world bukkit id, default to vanilla id
+- `folder` - creating world folder, default to bukkit id
+
+**Description**: Create new world from world file
+
+## Reload command
+
+**Syntax**: `/worldmagic reload [economy]`\
+**Permission**: `worldmagic.command.reload`\
+**Modes**:
+- economy - reload economy plugin hook
+
+**Description**: Reload plugin config and world files or economy hook
+
+# Permissions
+Extra permission list
+
+- `worldmagic.*` - all plugin permissions
+- `worldmagic.command.*` - all command permissions
+- `worldmagic.bypass.*` - all bypass permissions
+- `worldmagic.bypass.forcegm` - bypass forced gamemodes in the worlds
+- `worldmagic.bypass.permissions` - bypass permissions required in the worlds
+- `worldmagic.bypass.payment` - bypass entrance payment in the worlds
