@@ -69,3 +69,114 @@ border:
     distance: 10
     time: 300
 ```
+
+## Definition
+- `id` - vanilla world id and world file id, required property.\
+
+- `bukkit-id` - bukkit world id and world name.\
+By default if vanilla id namespace is `minecraft` bukkit id is vanilla id value,\
+else bukkit id will be `<vanilla id namespace>_<vanilla id value>`.\
+Doesn't have any meaning if world file is prototype.
+
+- `folder` - world folder path resolved from server world container.\
+Default to `bukkit-id`. Doesn't have any meaning if world file is prototype.
+
+- `prototype` - should plugin automaticly create world from world file.\
+Default to `false`.
+
+- `world-properties` - some global world configurations, not required.
+
+  - `override` - should `world-properties` override saved world files.\
+Default to `true`.
+
+  - `seed` - world generation seed. By default random seed.
+
+  - `generate-structures` - should structure generators be enabled in the world.\
+Default to `true`.
+
+  - `bonus-chest` - should bonus chest be spawned in the world.\
+Default to `false`. Doesn't have any meaning if world has already been saved.
+
+  - `default-gamemode` - default gamemode in the world.\
+Default to `survival`.
+
+  - `force-default-gamemode` - should plugin override player gamemode\
+on world join. Default to `false`.
+
+  - `difficulty` - world difficulty. Default to `normal`.
+
+  - `required-permission` - permission required for world entrance.\
+Default to none.
+
+  - `enter-payment` - payment required for world entrance.\
+Default to none.
+
+- `loading` - world load and unload settings, not required.
+
+  - `async` - should world been initialized async. Default to `false`.
+
+  - `startup` - should world been loaded on plugin enabling.\
+Default to `true`. Doesn't have any meaning if world file is prototype.
+
+  - `load-chunks` - should plugin load spawn chunks in world load tick.\
+Default to `true`.
+
+  - `save` - should plugin save world on unload. Default to `true`.
+
+  - `folder-deletion` - should plugin delete world folder on unload.\
+Default to `false`.
+
+  - `load-control` - should players with permission be able to load or unload\
+this world. Default to `true`.
+
+- `dimension` - main global runtime world configuration, can be reference to other non-plugin world\
+like `overworld` or `the_nether`, or specified inline. By default referenced to `overworld`.\
+Inline dimension specification:
+
+  - `dimension-type` - reference to vanilla or plugin dimension type, required.
+
+  - `generator` - world generation settings, required.
+
+    - `source` - generator source, can be `plugin` or `vanilla`, required.
+    
+    - `settings` - generator settings, required.\
+If `source` is `plugin`, should be reference to plugin chunk generator, else\
+should be inline [vanilla dimension generator settings](https://minecraft.wiki/w/Dimension_definition#JSON_format).
+
+  - `plugin-biomes` - reference to plugin biome generator.\
+If present replaces vanilla biome generator.
+
+- `spawn-position` - replace vanilla world spawn position, not required.
+
+  - `override` - should plugin override spawn position on world load. Default to `false`.
+
+  - `x` - x spawn position, required.
+
+  - `y` - y spawn position, required.
+
+  - `z` - z spawn position, required.
+
+  - `yaw` - spawn position yaw, default to `0`.
+
+- `callback-location` - location where players should be returned if world is unloading.\
+Default to `overworld` spawn location.
+
+  - `world` - position world id, required.
+
+  - `x` - x position, required.
+
+  - `y` - y position, required.
+
+  - `z` - z position, required.
+
+  - `yaw` - position yaw, default to `0`.
+
+  - `pitch` - position pitch, default to `0`.
+
+- `allow-settings` - some allowing settings, not required.
+
+  - `animals` - allow to spawn animals in the world. Default to `true`.
+
+  - `monsters` - allow to spawn monsters in the world. Default to `true`.
+
+  - `pvp` - allow player vs player in the world. Default to `true`.
