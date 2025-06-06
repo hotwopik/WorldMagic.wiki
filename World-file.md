@@ -13,8 +13,6 @@ world-properties:
   seed: 1010
   generate-structures: false
   bonus-chest: false
-  default-gamemode: adventure
-  force-default-gamemode: true
   difficulty: peaceful
   required-permission: some.permission
   enter-payment: 10
@@ -97,11 +95,7 @@ Default to `true`.
   - `bonus-chest` - should bonus chest be spawned in the world.\
 Default to `false`. Doesn't have any meaning if world has already been saved.
 
-  - `default-gamemode` - default gamemode in the world.\
-Default to `survival`.
-
-  - `force-default-gamemode` - should plugin override player gamemode\
-on world join. Default to `false`.
+  - `force-gamemode` - Change gamemode of entering in the world. Default to none.
 
   - `difficulty` - world difficulty. Default to `normal`.
 
