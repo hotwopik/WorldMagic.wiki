@@ -103,7 +103,7 @@ Default to `false`. Doesn't have any meaning if world has already been saved.
 Default to none.
 
   - `enter-payment` - payment required for world entrance.\
-Default to none.
+Default to none. Requires Vault and some Economy plugin on server.
 
 - `loading` - world load and unload settings, not required.
 
