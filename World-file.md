@@ -180,3 +180,31 @@ Default to `overworld` spawn location.
   - `monsters` - allow to spawn monsters in the world. Default to `true`.
 
   - `pvp` - allow player vs player in the world. Default to `true`.
+
+- `gamerules` - place to setting up world gamerules, not required.
+
+  - `override` - should plugin override already existen gamerules.
+
+  - `<gamerule name>` - you can pass any [gamerule name and value](https://minecraft.wiki/w/Game_rule#List_of_game_rules) here.
+
+- `border` - world border settings, not required.
+
+  - `override` - should plugin override world border on load. Default to `false`.
+
+  - `size` - world border radius. Default to `29999984`.
+  
+  - `safe-zone` - safe zone out of border where is no damage dealt. Default to `5`.
+
+  - `damage-per-block` - count of damage per block out of safe zone. Default to `0.2`.
+
+  - `center` - world border center, not required.
+
+    - `x` - world border center x. Default to `0`.
+
+    - `z` - world border center z. Default to `0`.
+
+  - `warning` - world border vignette settings, not required.
+
+    - `distance` - distance int blocks from world border where vignette displays. Default to `5`.
+
+    - `time` - time in ticks for vignette appearence. Default to `300`.
