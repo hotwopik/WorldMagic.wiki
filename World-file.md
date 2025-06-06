@@ -71,7 +71,7 @@ border:
 ```
 
 ## Definition
-- `id` - vanilla world id and world file id, required property.\
+- `id` - vanilla world id and world file id, required property.
 
 - `bukkit-id` - bukkit world id and world name.\
 By default if vanilla id namespace is `minecraft` bukkit id is vanilla id value,\
