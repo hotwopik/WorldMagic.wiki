@@ -1,7 +1,7 @@
 World files are located in `worlds` plugin subfolder and has formate `yml`.\
 They configure how sould world loads.
 
-World file example:
+## Example
 ```yaml
 id: namespace:world
 bukkit-id: not_world
@@ -130,8 +130,8 @@ Default to `false`.
 this world. Default to `true`.
 
 - `dimension` - main global runtime world configuration, can be reference to other non-plugin world\
-like `overworld` or `the_nether`, or specified inline. By default referenced to `overworld`.\
-Inline dimension specification:
+like `overworld` or `the_nether`, or specified inline. By default referenced to `overworld`.
+  > Inline dimension specification
 
   - `dimension-type` - reference to vanilla or plugin dimension type, required.
 
