@@ -1,6 +1,6 @@
 World Magic config located in file `config.yml` inside plugin folder
 
-Config file example:
+## Example
 ```yaml
 spawn-world: the_nether
 no-permission-message: <red>You haven't permissions to get in this world.
@@ -9,7 +9,7 @@ world-withdraw-message: <yellow><cost><green> payed for world entrance.
 ```
 All component messages in the config are specified in [MiniMessage](https://docs.advntr.dev/minimessage/format.html) format
 
-Properties:
+## Definition
 - `spawn-world` - id of world first player spawn redirect to.\
 If not specified, no redirection will be applied
 
