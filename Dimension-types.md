@@ -22,6 +22,6 @@ has_raids: false
 logical_height: 100
 min_y: 0
 height: 256
-infiniburn: "#infinityburn_overworld"
+infiniburn: "#infiniburn_overworld"
 effects: overworld
 ```
