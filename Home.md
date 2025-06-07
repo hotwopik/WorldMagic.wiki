@@ -5,59 +5,45 @@ WorldMagic is minecraft paper world management plugin.
 Async world initialization is unique feature of this plugin.
 
 ```mermaid
-block-beta
-    columns 5
-
-    block:SR:1
-        columns 1
-        SRB["Sever"]
-        space:9
-    end
-    style SR fill:none,stroke:none
-    space
-
-    block:LT:1
-        columns 1
-
-        LTB["Level init thread"]
-        style LTB fill:none,stroke:none
-
-        NameCheck["Check that name\nand id are unique"]
-        space
-
-        LSI["Init level folder\nsession"]
-        LWD["Load world data"]
-
-        space
-
-        BWD["Build dimension and\nworld properties"]
-        IL["Init level"]
-        LSP["Load spawn pos"]
-
-        SLL["Schedule level load"]
-    end
-    space
-
-    block:MT:1
-        columns 1
-
-        MTB["Main server thread"]
-        style MTB fill:none,stroke:none
-
-        block:LLP:1
-            columns 1
-
-            LLPB["Level load process"]
-            style LLPB fill:none,stroke:none
-
-            LWB["Load world border"]
-            PBC["Place bonus chest"]
-            LSC["Load spawn chunks"]
-            LFC["Load forced chunks"]
-            DN["World loading done!"]
-        end
-    end
-
-    SRB--"Start process"-->LTB
-    SLL--"Wait next tick..."-->LLP
+---
+config:
+  look: neo
+  layout: elk
+  theme: neo-dark
+---
+flowchart LR
+ subgraph LLP["Level load process"]
+    direction TB
+        LWB("Load world border")
+        PBC("Place bonus chest")
+        LSC("Load spawn chunks")
+        LFC("Load forced chunks")
+  end
+ subgraph MT["Main server thread"]
+        LLP
+  end
+ subgraph LT["Level init thread"]
+        CH("Check level
+            id and name")
+        IFS("Init level
+            folder seesion")
+        LWD("Load world data")
+        BD("Build dimension and
+            world properties")
+        IL("Init level")
+        LSP("Load spawn pos")
+        SLL("Schedule level load")
+  end
+    LWB -.-> PBC
+    PBC -.-> LSC
+    LSC -.-> LFC
+    CH -.-> IFS
+    IFS -.-> LWD
+    LWD -.-> BD
+    BD -.-> IL
+    IL -.-> LSP
+    LSP -.-> SLL
+    SLL -. "Wait next tick..." .-> LLP
+    SR("Server") -- Start process --> LT
+    LFC -.-> DN("Done!")
 ```
