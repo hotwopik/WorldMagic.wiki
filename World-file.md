@@ -1,4 +1,4 @@
-World files are located in `worlds` plugin subfolder and has formate `yml`.\
+World files are located in `worlds` plugin subfolder and has format `yml`.\
 They configure how sould world loads.
 
 ## Example
