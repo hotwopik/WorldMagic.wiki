@@ -69,129 +69,129 @@ border:
 ```
 
 ## Definition
-- `id` - vanilla **world** id and world file id, **namespaced key**, required.
+- `id` - vanilla **world** id and **world file** id, **namespaced key**, required.
 
 - `bukkit-id` - bukkit **world** id and **world** name.\
-By default if vanilla id namespace is `minecraft` bukkit id is vanilla id value,\
+By default if vanilla id **namespace** is `minecraft` bukkit id is vanilla id **value**,\
 else bukkit id will be `<vanilla id namespace>_<vanilla id value>`.\
-Doesn't have any meaning if world file is prototype, **string**, not required.
+Doesn't have any meaning if **world file** is `prototype`, **string**, not required.
 
-- `folder` - world folder path resolved from server world container.\
-Default to `bukkit-id`. Doesn't have any meaning if world file is prototype, **string**, not required.
+- `folder` - **world** folder path resolved from server **world container**.\
+Default to `bukkit-id`. Doesn't have any meaning if **world file** is `prototype`, **string**, not required.
 
-- `prototype` - should plugin automaticly create world from world file.\
+- `prototype` - if `false` **plugin** automaticly create **world** from **world file**  on **plugin** enabling.\
 **bool**, default to `false`.
 
-- `world-properties` - some global world configurations, not required.
+- `world-properties` - some global **world** configurations, not required.
 
-  - `override` - should `world-properties` override saved world files,\
+  - `override` - should `world-properties` override saved **world** info,\
 **bool**, default to `true`.
 
-  - `seed` - world generation seed, **long**, by default random seed.
+  - `seed` - **world** generation seed, **long**, by default random **seed**.
 
-  - `generate-structures` - should structure generators be enabled in the world,\
+  - `generate-structures` - should **structure generators** be enabled in the **world**,\
 **bool**, default to `true`.
 
-  - `bonus-chest` - should bonus chest be spawned in the world,\
+  - `bonus-chest` - should **bonus chest** be spawned in the **world**,\
 **bool**, default to `false`. Doesn't have any meaning if world has already been saved.
 
-  - `force-gamemode` - if present changing gamemode of entering in the world players, *gamemode** name, optional
+  - `force-gamemode` - if present changing **gamemode** of entering in the **world** players, **gamemode** name, optional
 
-  - `difficulty` - world difficulty, **difficulty** name, default to `normal`.
+  - `difficulty` - **world difficulty**, **difficulty** name, default to `normal`.
 
-  - `required-permission` - if present requires permission to enter the world, **permission** name, optional.
+  - `required-permission` - if present for **world** entrance requires **players** to have this **permission**, **permission** name, optional.
 
-  - `enter-payment` - if present requires payment with size of field value to enter the world, positive **int**, optional. Requires Vault and some Economy plugin on server.
+  - `enter-payment` - if present for **world** entrance requires **players** to pay value of this field, positive **int**, optional. Requires **Vault** and some **Economy** plugin on server.
 
-- `loading` - world load and unload settings, not required.
+- `loading` - **world load** and **unload** settings, not required.
 
-  - `async` - should world been initialized async, **bool**, default to `false`.
+  - `async` - should **world** been initialized async, **bool**, default to `false`.
 
-  - `startup` - should world been loaded on plugin enabling, **bool**, default to `true`. Doesn't have any meaning if world file is prototype.
+  - `startup` - should **world** been **loaded** on **plugin** enabling, **bool**, default to `true`. Doesn't have any meaning if **world file** is `prototype`.
 
-  - `load-chunks` - should plugin load spawn chunks in world load tick, **bool**, default to `true`.
+  - `load-chunks` - should **plugin** load **spawn chunks** in **world load tick**, **bool**, default to `true`.
 
-  - `save` - should plugin save world on unload, **bool**, default to `true`.
+  - `save` - should **plugin** save **world** on **unload**, **bool**, default to `true`.
 
-  - `folder-deletion` - should plugin delete world folder on unload, **bool**, default to `false`.
+  - `folder-deletion` - should **plugin** delete **world folder** on **unload**, **bool**, default to `false`.
 
-  - `load-control` - should players with permission be able to load or unload this world, **bool**, default to `true`.
+  - `load-control` - should **players** with **permission** be able to **load** or **unload** this **world**, **bool**, default to `true`.
 
-- `dimension` - main global runtime world configuration, can be reference to other non-plugin world\
+- `dimension` - main **world** configuration, can be reference to other **non-plugin world**\
 like `overworld` or `the_nether`, or specified inline. By default referenced to `overworld`.
   > Inline dimension specification
 
-  - `dimension-type` - reference to vanilla or plugin dimension type, **namespaced key**, required.
+  - `dimension-type` - reference to vanilla or plugin **dimension type**, **namespaced key**, required.
 
   - `generator` - world generation settings, required.
 
     - `source` - generator source, can be `plugin` or `vanilla`, required.
     
     - `settings` - generator settings, required.\
-If `source` is `plugin`, should be reference to plugin chunk generator, else\
+If `source` is `plugin`, should be reference to plugin **chunk generator**, else\
 should be inline [vanilla dimension generator settings](https://minecraft.wiki/w/Dimension_definition#JSON_format).
 
-  - `plugin-biomes` - reference to plugin biome generator, **string**, optional. If present replaces vanilla biome generator.
+  - `plugin-biomes` - reference to plugin **biome generator**, **string**, optional. If present replaces vanilla **biome generator**.
 
-- `spawn-position` - replace vanilla world spawn position, not required.
+- `spawn-position` - replaces **world** spawn position, not required.
 
-  - `override` - should plugin override spawn position on world load, **bool**, default to `false`.
+  - `override` - should **plugin** override **spawn position** on **world load**, **bool**, default to `false`.
 
-  - `x` - x spawn position, **int**, required.
+  - `x` - **x** spawn position, **int**, required.
 
-  - `y` - y spawn position, **int**, required.
+  - `y` - **y** spawn position, **int**, required.
 
-  - `z` - z spawn position, **int**, required.
+  - `z` - **z** spawn position, **int**, required.
 
-  - `yaw` - spawn position yaw, **float**, default to `0`.
+  - `yaw` - spawn position **yaw**, **float**, default to `0`.
 
-- `callback-location` - location where players should be returned if world is unloading.\
-Default to `overworld` spawn location.
+- `callback-location` - location where **players** should be returned if **world** is **unloading**.\
+Default to `overworld` **spawn location**.
 
   - `world` - position world id, **namespaced key**, required.
 
-  - `x` - x position, **double**, required.
+  - `x` - **x** position, **double**, required.
 
-  - `y` - y position, **double**, required.
+  - `y` - **y** position, **double**, required.
 
-  - `z` - z position, **double**, required.
+  - `z` - **z** position, **double**, required.
 
-  - `yaw` - position yaw, **float**, default to `0`.
+  - `yaw` - position **yaw**, **float**, default to `0`.
 
-  - `pitch` - position pitch, **float**, default to `0`.
+  - `pitch` - position **pitch**, **float**, default to `0`.
 
 - `allow-settings` - some allowing settings, not required.
 
-  - `animals` - allow to spawn animals in the world, **bool**, default to `true`.
+  - `animals` - allow to spawn **animals** in the **world**, **bool**, default to `true`.
 
-  - `monsters` - allow to spawn monsters in the world, **bool**, default to `true`.
+  - `monsters` - allow to spawn **monsters** in the **world**, **bool**, default to `true`.
 
-  - `pvp` - allow player vs player in the world, **bool**, default to `true`.
+  - `pvp` - allow **player** versus **player** in the **world**, **bool**, default to `true`.
 
-- `gamerules` - place to setting up world gamerules, not required.
+- `gamerules` - place to setting up **world** gamerules, not required.
 
-  - `override` - should plugin override already existen gamerules, **bool**, default to `false`.
+  - `override` - should **plugin** override already existen **gamerules**, **bool**, default to `false`.
 
-  - `<gamerule name>` - you can pass any [gamerule name and value](https://minecraft.wiki/w/Game_rule#List_of_game_rules) here.
+  - `<gamerule name>` - any [gamerule name and value](https://minecraft.wiki/w/Game_rule#List_of_game_rules) can be passed here.
 
-- `border` - world border settings, not required.
+- `border` - **world** border settings, not required.
 
-  - `override` - should plugin override world border on load, **bool**, default to `false`.
+  - `override` - should **plugin** override **world border** on **load**, **bool**, default to `false`.
 
-  - `size` - world border radius, **double**, default to `29999984`.
+  - `size` - **world border** radius, **double**, default to `29999984`.
   
-  - `safe-zone` - safe zone out of border where is no damage dealt, **double**, default to `5`.
+  - `safe-zone` - safe zone out of **border** where is no **damage** dealt, **double**, default to `5`.
 
-  - `damage-per-block` - count of damage per block out of safe zone, **double**, default to `0.2`.
+  - `damage-per-block` - count of **damage** per **block** out of `safe-zone`, **double**, default to `0.2`.
 
-  - `center` - world border center, not required.
+  - `center` - **world border** center, not required.
 
-    - `x` - world border center x, **double**, default to `0`.
+    - `x` - world border center **x**, **double**, default to `0`.
 
-    - `z` - world border center z, **double**, default to `0`.
+    - `z` - world border center **z**, **double**, default to `0`.
 
-  - `warning` - world border vignette settings, not required.
+  - `warning` - **world border** vignette settings, not required.
 
-    - `distance` - distance int blocks from world border where vignette displays, **int**, default to `5`.
+    - `distance` - distance in **blocks** from **world border** where **vignette** displays, **int**, default to `5`.
 
-    - `time` - time in ticks for vignette appearence, **int**, default to `300`.
+    - `time` - time in **ticks** for **vignette** appearence, **int**, default to `300`.
