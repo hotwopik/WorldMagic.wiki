@@ -44,7 +44,7 @@ effects: overworld
 
 - `fixed_time` - if defined day time is fixed to field value, **long**, optional
 
-- `monster_spawn_light_level` - global light level in which monster spawn allowed, global light level computes by formula `max( skyLight - 10, blockLight )` in **thunder** and `max( skyLight, blockLight )` in other **weather**, **int** between `0` and `15` inclusive or **int provider**, required
+- `monster_spawn_light_level` - global light level limit for monster spawns, global light level computes by formula `max( skyLight - 10, blockLight )` in **thunder** and `max( skyLight, blockLight )` in other **weather**, **int** or **int provider** between `0` and `15` inclusive, required
 
 - `monster_spawn_block_light_limit` - block light level limit for monster spawns, **int** between `0` and `15` inclusive, required
 
