@@ -195,3 +195,31 @@ Default to `overworld` **spawn location**.
     - `distance` - distance in **blocks** from **world border** where **vignette** displays, **int**, default to `5`.
 
     - `time` - time in **ticks** for **vignette** appearence, **int**, default to `300`.
+
+## Vanilla generator definition
+- `type` - generator type, can be `noise`, `flat` or `debug`(Debug world generator requires no parameters)
+---
+> If `type` is `flat`
+- `settings` - flat generator settings, required.
+  - `layers` - flat level layers, **list**, required, but can be empty.
+    - **list element**
+      - `height` - height of layer, **int** between `0` and `4064` inclusive, required.
+      - `block` - layer **block** id, **namespaced key**, default to `air`.
+  - `biome` - **world** fixed **biome** id, **namespaced key**, default to `plains`.
+  - `lakes` - should **lava lake** generation be enabled in the **world**, enables `lake_lava_underground` and `lake_lava_surface` **feature placers** in the **world**, **bool**, default to `false`.
+  - `features` - should `biome` **feature placers** be enabled in the **world**, **bool**, default to `false`
+  - `structure_overrides` - list of **structure generators** that enabled in the **world**, can be **structure generator** reference, **structure generator tag** reference starting with `#` or **structure generator** reference list, default to list of all **structure generators**.
+---
+> If `type` is `noise`
+- `settings` - inline or reference **noise generator**, required
+- `biome_source` - biome router, required
+
+## Biome router definition
+- `type` - biome router type, can be `checkerboard`(checkerboard pattern biome generation), `fixed`(single biome generation), `multi_noise`(biome generator based on chunk generator) or `the_end`(End biome generator, requires no parameters), required.
+---
+> If `type` is `checkerboard`
+- `biomes` - list of **biomes** generating in the **world**, can be **biome** reference, **biome tag** reference starting with `#` or **biome** reference list, required.
+- `scale` - checkerboard scaling, value `0` means that each biome gets space of `1` chunk, `1` means `2` chunks, `2` means `4` chunks and so on, **int** between `0` and `62` inclusive, default to `2`.
+---
+> If `type` is `fixed`
+- `biome` - fixed **biome** id, **namespaced key**, required.
