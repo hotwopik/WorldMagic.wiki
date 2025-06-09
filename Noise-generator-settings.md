@@ -70,7 +70,49 @@ surface_rule:
 - `noise_router` - routes are calculated for each block, and depending on rout, something happens, required.
   > Each rout has equal definition.\
   > And exactly it: **density function** reference or inline **density function**
-  - `final_density` - if **function** return value greater than `0` block from `surface_rule` or `default_block` will be placed, otherwise there will be space, required.
-  - `initial_density_without_jaggedness` - same to `final_density` but block map from it used to determine where is **surface**.
 
-  - `barrier` - it **function** return value used as probability of separation between two aquifers.
+  > Density
+  - `final_density` - if **function** return value greater than `0` block from `surface_rule` or `default_block` will be placed, otherwise there will be space.
+  - `initial_density_without_jaggedness` - same to `final_density` but block map from it used to determine where is **surface**.
+  > Aquifers
+  - `barrier` - higher **function** values - higher **aquifers** seporation chance.
+  - `fluid_level_floodedness` - higher **function** values - higher chance of **aquifer** fluid filling.
+  - `fluid_level_spread` - smaller **function** values - higher chance of low fluid level in **aquifer**.
+  - `lava` - if value of **function** higher than or equals `0.3` aquifer fluid will be replaced with **lava**.
+  > Veins
+  - `vein_toggle` - toggle **vein** type, if value of **function** higher than `0` it`s **copper vein**, otherwise it's **iron vein**.
+  - `vein_ridged` - controls where **vein** is, if value of **function** higher than `0` it's not **vein**, otherwise it's **vein**
+  - `vein_gap` - controls which **blocks** in vein should be replace with **raw metal block**, which replaced with **ore block** and which replaced with **stone**.
+  > Biome virables
+  - `temperature` - `temperature` biome requirement.
+  - `vegetation` - `humidity` biome requirement.
+  - `continents` - `continentalness` biome requirement.
+  - `ridges` - `weirdness` biome requirement.
+  - `erosion` - `erosion` biome requirement.
+  - `depth` - `depth` biome requirement.
+
+> [!NOTE]
+> If `erosion` is less than `-0.225` and `depth` is higher than `0.9` **aquifers** can't generate.
+
+- `spawn_target` - list of **biome noise router** virables in which can be placed **world spawn**, if no position was finded in radius of `2560` block from `(0, 0)`, spawn will be `(0,0)`, **list**, required but can be empty.
+  - **list element**
+    > Each requirement except `offset` has equal definition.\
+    > And exactly it: **float** between `-2` and `2` inclusive, **float list** with `2` elements, each between `-2` and `2` inclusive, first of which is min value and second of which is max value, or map:
+    > - min - min value, **float** between `-2` and `2` inclusive, required.
+    > - max - max value, **float** between `-2` and `2` inclusive, required.
+    
+    - `temperature` - noise router `temperature` value requirement, required.
+    - `humidity` - noise router `vegetation` value requirement, required.
+    - `continentalness` - noise router `continents` value requirement, required.
+    - `erosion` - noise router `erosion` value requirement, required.
+    - `weirdness` - noise router `ridges` value requirement, required.
+    - `depth` - noise router `depth` value requirement, required.
+    - `offset` - all other things being equal, if statement has less value of this field than other, it will be selected, float between `0` and `1` inclusive, required.
+
+> [!NOTE]
+> In context when this computes `depth` is always equals `0`.
+
+- `surface_rule` - defines where which block should generate in **base surface** generation stage, computes for each block.
+  - `type` - defines **rule** type, can be `bandlands`(badlands surface rule requires no parameters), `block`, `condition` or `sequence`.
+
+
