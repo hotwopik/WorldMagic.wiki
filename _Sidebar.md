@@ -1,0 +1,5 @@
+- [Home](https://github.com/hotwopik/WorldMagic/wiki)
+- [Commands and permissions](https://github.com/hotwopik/WorldMagic/wiki/Commands-and-permissions)
+- [Plugin config](https://github.com/hotwopik/WorldMagic/wiki/Plugin-config)
+- [World file](https://github.com/hotwopik/WorldMagic/wiki/World-file)
+- [Dimension type](https://github.com/hotwopik/WorldMagic/wiki/Dimension-type)
