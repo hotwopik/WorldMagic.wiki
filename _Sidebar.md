@@ -1,4 +1,4 @@
-<p align="center"><img src="https://github.com/user-attachments/assets/dd6166de-3dee-4808-8953-ccd8eb76a987" alt="WorldMagic icon" width="128" height="128"></p>
+<p align="center"><img src="https://github.com/user-attachments/assets/714ca055-cca3-4f55-a67a-59ac70619e81" alt="WorldMagic icon" width="128" height="128"></p>
 
 # World Magic
 
