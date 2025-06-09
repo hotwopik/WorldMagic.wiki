@@ -129,7 +129,7 @@ like `overworld` or `the_nether`, or specified inline. By default referenced to 
     
     - `settings` - generator settings, required.\
 If `source` is `plugin`, should be reference to plugin **chunk generator**, else\
-should be inline [vanilla dimension generator settings](#Vanilla_generator_definition).
+should be inline [vanilla dimension generator settings](#canilla-generator-definition).
 
   - `plugin-biomes` - reference to plugin **biome generator**, **string**, optional. If present replaces vanilla **biome generator**.
 
