@@ -129,7 +129,7 @@ like `overworld` or `the_nether`, or specified inline. By default referenced to 
     
     - `settings` - generator settings, required.\
 If `source` is `plugin`, should be reference to plugin **chunk generator**, else\
-should be inline [vanilla dimension generator settings](https://minecraft.wiki/w/Dimension_definition#JSON_format).
+should be inline [vanilla dimension generator settings](#Vanilla_generator_definition).
 
   - `plugin-biomes` - reference to plugin **biome generator**, **string**, optional. If present replaces vanilla **biome generator**.
 
@@ -223,3 +223,22 @@ Default to `overworld` **spawn location**.
 ---
 > If `type` is `fixed`
 - `biome` - fixed **biome** id, **namespaced key**, required.
+---
+> If `type` is `multi_noise`
+- `biomes` - list of **biomes** generating in the **world**, **list**, required
+  - **list element**
+    - `biome` - **biome** id, **namespaced key**, required
+    - `parameters` - **noise router** virable requirements, for each block will be performed check for **biomes** requirements, **biome** with most requirements success will generate, required.
+      > Each requirement except `offset` has equal definition.\
+      > And exactly it: **float** between `-2` and `2` inclusive, **float list** with `2` elements, each between `-2` and `2` inclusive, **first** of which is **min** value and **second** of which is **max** value, or **map**:
+      > - `min` - min value, **float** between `-2` and `2` inclusive, required.
+      > - `max` - max value, **float** between `-2` and `2` inclusive, required.
+
+      - `temperature` - **noise router** `temperature` value requirement, required.
+      - `humidity` - **noise router** `vegetation` value requirement, required.
+      - `continentalness` - **noise router** `continents` value requirement, required.
+      - `erosion` - **noise router** `erosion` value requirement, required.
+      - `weirdness` - **noise router** `ridges` value requirement, required.
+      - `depth` - **noise router** `depth` value requirement, required.
+
+      - `offset` - all other things being equal, if biome has less value of this field than other, it will be selected, **float** between `0` and `1` inclusive, required.
