@@ -8,3 +8,4 @@
 - [Plugin config](https://github.com/hotwopik/WorldMagic/wiki/Plugin-config)
 - [World file](https://github.com/hotwopik/WorldMagic/wiki/World-file)
 - [Dimension type](https://github.com/hotwopik/WorldMagic/wiki/Dimension-type)
+- [Worldgen files](https://github.com/hotwopik/WorldMagic/wiki/Worldgen-files)
