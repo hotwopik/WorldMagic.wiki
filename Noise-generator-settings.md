@@ -48,7 +48,7 @@ surface_rule:
 
 - `default_fluid` - defines default **fluid** for **generator**, required
   - `Name` - **block** id, **namespaced key**, required.
-  - `Properties` - defines **block state** of block, optional.
+  - `Properties` - defines **block states** of block, optional.
     - `<block state name>` - any **block state** name and value can be specified here, **state** value should be stringified.
 
 - `sea_level` - for which **y** level in **base terrain** generation stage should be filled empty space with `default_fluid`, **int**, required.
@@ -73,7 +73,7 @@ surface_rule:
 
   > Density
   - `final_density` - if **function** return value greater than `0` block from `surface_rule` or `default_block` will be placed, otherwise there will be space.
-  - `initial_density_without_jaggedness` - same to `final_density` but block map from it used to determine where is **surface**.
+  - `initial_density_without_jaggedness` - same to `final_density` but block map from it used to determine where is **surface**, first block bellow space  from bottom of **world** in collumn will be identified as **surface**.
   > Aquifers
   - `barrier` - higher **function** values - higher **aquifers** seporation chance.
   - `fluid_level_floodedness` - higher **function** values - higher chance of **aquifer** fluid filling.
@@ -113,6 +113,60 @@ surface_rule:
 > In context when this computes `depth` is always equals `0`.
 
 - `surface_rule` - defines where which block should generate in **base surface** generation stage, computes for each block.
-  - `type` - defines **rule** type, can be `bandlands`(badlands surface rule requires no parameters), `block`, `condition` or `sequence`.
 
+## Surface rule definition
+- `type` - defines **rule** type, can be `bandlands`(badlands surface rule requires no parameters), `block`, `condition` or `sequence`.
+---
+> If `type` is `block`
+- `result_state` - just return **block**.
+  - `Name` - **block** id, **namespaced key**, required.
+  - `Properties` - defines **block states** of block, optional.
+    - `<block state name>` - any **block state** name and value can be specified here, **state** value should be stringified.
 
+---
+> If `type` is `condition`
+- `if_true` - condition, [surface condition](#surface-condition-definition), required.
+- `then_run` - surface rule to return, **surface rule**, required.
+
+---
+> If `type` is `sequence`
+- `sequence` - list of surface rules, first of those return **block** will be used, **list of surface rules**, required.
+
+## Surface condition definition
+- `type` - type of condition, can be\
+`above_preliminary_surface`(just check that block is above surface defined by `initial_density_without_jaggedness`, requires no parameters),\
+`biome`,\
+`hole`(passes if **surface depth** equals `0`, **surface depth** computes by formula `surface(X,0,Z) × 2.75 + 3.0 + positional_noise(X,0,Z) × 0.25` where `surface` is `minecraft:surface` **noise** and `positional_noise` is random value between `0` and `1`, has no extra parameters),\
+`noise_threshold`,\
+`not`,\
+`steep`(check that **block** is on **north** or **east** side of uneven, no extra parameters),\
+`stone_depth`,\
+`temperature`(check that **biome** `temperature` is lower than `0.2`, has no extra parameters),\
+`vertical_gradient`,\
+`water` or `y_above`, required.
+
+---
+> If `type` is `biome`
+- `biome_is` - **condition** passes if **block** is located in some of those **biome**, **list of biome id**, required.
+
+---
+> If `type` is `noise_threshold`
+- `noise` - consition passes if `noise` value in current position is between `min_threshold` and `max_threshold` inclusive, **noise** id, required.
+- `min_threshold` - min noise value, **double**, required.
+- `max_threshold` - max noise value, **double**, required.
+
+---
+> If `type` is `not`
+- `invert` - condition passes if this condition not, **surface condition**, required.
+
+---
+> If `type` is `stone_depth`
+- `stone_depth` - condition passes **block** is in distance of `offset` from the **surface**, can be `floor` to check bellow **surface** or `ceil` to check above **surface**, required.
+- `offset` - check distance, positive **int**, required.
+- `add_surface_depth` - should **surface depth** be added to `offset`(**surface depth** computes by formula `surface(X,0,Z) × 2.75 + 3.0 + positional_noise(X,0,Z) × 0.25` where `surface` is `minecraft:surface` **noise** and `positional_noise` is random value between `0` and `1`), **bool**, required
+- `secondary_depth_range` - add to `offset` **secondary depth range**(if field value not equals `0`, **secondary depth range** computes by formula $`\frac{depth+val*depth}{2}`$ where `depth` is field value and `val` is `minecraft:surface_secondary` **noise** value for this block), **int**, required.
+
+---
+> If `type` is `vertical_gradient`
+- `random_name` - create **noise** using **world** seed and value of this field, condition passes if **y** of **block** is lower than or equals `true_at_and_below` or lower than $`\frac{fa-y}{fa-tb}`$(where `y` is **block y**, `fa` is actual **y** value of `false_at_and_above` and `tb` is actual **y** value of `true_at_and_below`) and not greater than or equals `false_at_and_above`, **string**, required.
+- `true_at_and_below` - ****
